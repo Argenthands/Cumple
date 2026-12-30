@@ -31,8 +31,8 @@
 
 				<div id="datos" hidden>
 					<label class="campo">Nombre y apellido
-						<input type="text" id="nombre" name="nombre" autocomplete="name" pattern=".*\S+\s+\S+.*"
-							title="Escribí nombre y apellido">
+						<input type="text" id="nombre" name="nombre" autocomplete="name" autocapitalize="words">
+						<small id="aviso" hidden>Escribí nombre y apellido, con mayúscula inicial.</small>
 					</label>
 					<label class="campo">Correo
 						<input type="email" id="email" name="email" autocomplete="email">
@@ -58,12 +58,26 @@
 		const boton = f.querySelector("button");
 		const error = document.getElementById("error");
 
-		// Nombre y correo solo se piden si responde que sí
-		f.addEventListener("change", () => {
-			const va = f.elements.asiste.value === "Sí";
+		//Reguex
+		const NOMBRE = /^\p{Lu}[\p{L}'’-]+(\s+(de|del|la|las|los))*(\s+\p{Lu}[\p{L}'’-]+)+$/u;
+		//Valida con reguex que sea nombre con mayuscula mas algo y el apellido igual
+		function validar() {
+			const respuesta = f.elements.asiste.value;
+			const va = respuesta === "Sí";
 			datos.hidden = !va;
 			nombre.required = email.required = va;
-		});
+
+			const texto = nombre.value.trim();
+			const nombreOk = NOMBRE.test(texto);
+			document.getElementById("aviso").hidden = !va || !texto || nombreOk;
+
+			const listo = respuesta === "No" || (va && nombreOk && email.value !== "" && email.checkValidity());
+			boton.disabled = !listo;
+		}
+
+		f.addEventListener("input", validar);
+		f.addEventListener("change", validar);
+		validar(); // arranca deshabilitado
 
 		function terminar(mensaje) {
 			const g = document.getElementById("gracias");
