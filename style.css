@@ -1,0 +1,154 @@
+:root {
+	color-scheme: light;
+	--fondo: #32205f;
+	--tarjeta: #fff;
+	--texto: #1d1438;
+	--acento: #c2185b;
+	--claro: #ffd9e8;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+[hidden] {
+	display: none !important;
+}
+
+/* Base: celulares */
+body {
+	margin: 0;
+	padding: 24px 16px;
+	background: var(--fondo);
+	color: var(--claro);
+	font: 17px/1.5 "Bricolage Grotesque", system-ui, sans-serif;
+}
+
+main {
+	max-width: 440px;
+	margin: 0 auto;
+}
+
+h1 {
+	margin: 8px 0 12px;
+	color: #fff;
+	font-size: clamp(40px, 13vw, 68px);
+	line-height: .95;
+}
+
+.cuando {
+	margin: 0 0 24px;
+	font-size: 21px;
+}
+
+form,
+#gracias {
+	padding: 20px;
+	background: var(--tarjeta);
+	color: var(--texto);
+	border-radius: 18px;
+}
+
+fieldset {
+	margin: 0 0 16px;
+	padding: 0;
+	border: 0;
+}
+
+legend {
+	margin-bottom: 8px;
+	font-size: 22px;
+	font-weight: 800;
+}
+
+/* Opciones Sí / No */
+.opcion {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 10px;
+	padding: 14px;
+	border: 2px solid var(--texto);
+	border-radius: 10px;
+	cursor: pointer;
+}
+
+.opcion input {
+	width: 22px;
+	height: 22px;
+	accent-color: var(--acento);
+}
+
+.campo {
+	display: block;
+	margin-bottom: 14px;
+}
+
+.campo input {
+	width: 100%;
+	margin-top: 4px;
+	padding: 12px;
+	font: inherit;
+	border: 2px solid var(--texto);
+	border-radius: 8px;
+}
+
+button {
+	width: 100%;
+	padding: 15px;
+	background: var(--acento);
+	color: #fff;
+	font: 800 19px "Bricolage Grotesque", system-ui, sans-serif;
+	border: 0;
+	border-radius: 8px;
+	cursor: pointer;
+}
+
+button:disabled {
+	opacity: .6;
+}
+
+:focus-visible {
+	outline: 3px solid #f2a900;
+	outline-offset: 2px;
+}
+
+.trampa {
+	position: absolute;
+	left: -9999px;
+}
+
+/* Tablets y escritorio */
+@media (min-width: 800px) {
+	body {
+		display: grid;
+		place-items: center;
+		min-height: 100vh;
+		padding: 48px;
+		font-size: 18px;
+	}
+
+	main {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		align-items: center;
+		gap: 56px;
+		width: 100%;
+		max-width: 960px;
+	}
+
+	h1 {
+		font-size: 80px;
+	}
+
+	form,
+	#gracias {
+		padding: 32px;
+	}
+
+	.opciones {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 12px;
+	}
+}

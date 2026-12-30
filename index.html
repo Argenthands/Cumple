@@ -1,66 +1,94 @@
 <!doctype html>
 <html lang="es">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mi cumple en Conejo Negro</title>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light;--bg:#32205f;--card:#fff;--ink:#1d1438;--hot:#c2185b;--sky:#ffd9e8}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--sky);font:17px/1.5 "Bricolage Grotesque",system-ui,sans-serif;padding:24px 18px}
-main{max-width:440px;margin:auto}
-h1{font-size:clamp(44px,14vw,68px);line-height:.95;margin:12px 0;color:#fff}
-.cuando{font-size:21px;margin:0 0 24px}
-form,#gracias{background:var(--card);color:var(--ink);border-radius:20px 20px 4px 4px;padding:22px}
-label{display:block;margin-bottom:14px}
-input[type=text],input[type=email]{width:100%;margin-top:4px;padding:12px;font:inherit;border:2px solid var(--ink);border-radius:8px}
-fieldset{border:0;padding:0;margin:0 0 18px}
-fieldset label{display:flex;gap:10px;margin:8px 0}
-input[type=radio]{width:20px;height:20px;accent-color:var(--hot)}
-button{width:100%;padding:15px;font:800 19px inherit;font-family:inherit;background:var(--hot);color:#fff;border:0;border-radius:8px;cursor:pointer}
-:focus-visible{outline:3px solid #f2a900;outline-offset:2px}
-.trampa{position:absolute;left:-9999px}
-</style>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Mi cumple en Conejo Negro</title>
+	<link
+		href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&display=swap"
+		rel="stylesheet">
+	<link href="style.css" rel="stylesheet">
 </head>
+
 <body>
-<main>
-<h1>Festejo mi cumple</h1>
-<p class="cuando">Viernes 1 de enero de 2027, 22 hs<br>Conejo Negro</p>
-<form id="f">
-  <label>Nombre y apellido<input type="text" name="nombre" autocomplete="name" required></label>
-  <label>Correo<input type="email" name="email" autocomplete="email" required></label>
-  <fieldset>
-    <legend>¿Venís?</legend>
-    <label><input type="radio" name="asiste" value="Sí" required> Sí, voy</label>
-    <label><input type="radio" name="asiste" value="No"> No puedo ir</label>
-  </fieldset>
-  <input class="trampa" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
-  <button>Enviar respuesta</button>
-  <p id="error" role="alert"></p>
-</form>
-<div id="gracias" role="status" hidden></div>
-</main>
-<script>
-// Pegá acá la dirección que te da Formspree
-const ENDPOINT = "https://formspree.io/f/TU_ID";
-const f = document.getElementById("f");
-f.addEventListener("submit", async e => {
-  e.preventDefault();
-  const boton = f.querySelector("button"), error = document.getElementById("error");
-  const datos = new FormData(f);
-  boton.disabled = true; error.textContent = "";
-  try {
-    const r = await fetch(ENDPOINT, {method:"POST", body:datos, headers:{Accept:"application/json"}});
-    if (!r.ok) throw new Error();
-    const g = document.getElementById("gracias");
-    g.textContent = datos.get("asiste") === "Sí" ? "¡Anotado! Nos vemos el viernes." : "Gracias por avisar. ¡La próxima!";
-    f.hidden = true; g.hidden = false;
-  } catch {
-    error.textContent = "No se pudo enviar. Revisá tu conexión y probá de nuevo.";
-    boton.disabled = false;
-  }
-});
-</script>
+	<main>
+		<header>
+			<h1>Festejo mi cumple</h1>
+			<p class="cuando">Sábado 2 de enero de 2027, 22 hs<br>Conejo Negro</p>
+		</header>
+
+		<div>
+			<form id="f">
+				<fieldset>
+					<legend>¿Venís?</legend>
+					<div class="opciones">
+						<label class="opcion"><input type="radio" name="asiste" value="Sí" required> Sí,
+							asistiré</label>
+						<label class="opcion"><input type="radio" name="asiste" value="No"> No puedo ir</label>
+					</div>
+				</fieldset>
+
+				<div id="datos" hidden>
+					<label class="campo">Nombre y apellido
+						<input type="text" id="nombre" name="nombre" autocomplete="name" pattern=".*\S+\s+\S+.*"
+							title="Escribí nombre y apellido">
+					</label>
+					<label class="campo">Correo
+						<input type="email" id="email" name="email" autocomplete="email">
+					</label>
+				</div>
+
+				<input class="trampa" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+				<button type="submit">Enviar respuesta</button>
+				<p id="error" role="alert"></p>
+			</form>
+			<p id="gracias" role="status" hidden></p>
+		</div>
+	</main>
+
+	<script>
+		// Pegá acá la dirección que te da Formspree
+		const ENDPOINT = "https://formspree.io/f/mkjbeovz";
+
+		const f = document.getElementById("f");
+		const datos = document.getElementById("datos");
+		const nombre = document.getElementById("nombre");
+		const email = document.getElementById("email");
+		const boton = f.querySelector("button");
+		const error = document.getElementById("error");
+
+		// Nombre y correo solo se piden si responde que sí
+		f.addEventListener("change", () => {
+			const va = f.elements.asiste.value === "Sí";
+			datos.hidden = !va;
+			nombre.required = email.required = va;
+		});
+
+		function terminar(mensaje) {
+			const g = document.getElementById("gracias");
+			g.textContent = mensaje;
+			f.hidden = true;
+			g.hidden = false;
+		}
+
+		f.addEventListener("submit", async (e) => {
+			e.preventDefault();
+			// Los "No" no se envían: la lista queda solo con quienes van
+			if (f.elements.asiste.value === "No") return terminar("Gracias por avisar. ¡La próxima!");
+
+			boton.disabled = true;
+			error.textContent = "";
+			try {
+				const r = await fetch(ENDPOINT, { method: "POST", body: new FormData(f), headers: { Accept: "application/json" } });
+				if (!r.ok) throw new Error();
+				terminar("¡Anotado! Nos vemos el sábado.");
+			} catch {
+				error.textContent = "No se pudo enviar. Revisá tu conexión y probá de nuevo.";
+				boton.disabled = false;
+			}
+		});
+	</script>
 </body>
+
 </html>
